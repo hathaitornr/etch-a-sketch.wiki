@@ -1,14 +1,13 @@
 ### 1. Describe which sensors you are using as inputs and why.
 - **Potentiometers**: drawing in both x-axis and y-axis
 - **Button**: reset the canvas
-- **Force Sensitive Resistor**: add random minions stickers onto canvas <br /><br />
+- **Force Sensitive Resistor**: add random minions stickers onto canvas <br />
 
 ### 2. In what format does the server expect the X & Y values from the Arduino?
 The server expect a string, with a "," separation between x and y values<br />
 ```
 var transmitData = [data.split(',')[0],data.split(',')[1]];
 ``` 
-<br />
 
 ### 3. What else does the Arduino need to do? The sensorCode folder has an almost working example.
 - Begin the serial connection with a baud rate of 115200<br />
@@ -32,7 +31,6 @@ var transmitData = [data.split(',')[0],data.split(',')[1]];
       Serial.println(reset);
     }
 ```
-<br />
 
 ### 4. What range of output X & Y values do you need? Is it better to map the values from the inputs to the outputs in the Arduino code, the Node code or Client code? Why?
 - x and y values would be the size of your canvas screen. 
@@ -46,11 +44,10 @@ var transmitData = [data.split(',')[0],data.split(',')[1]];
       newPosition[0] = map(newPosition[0], 0, 1023, x0, x1);
       newPosition[1] = map(newPosition[1], 0, 1023, y0, y1);
 ```
-<br />
 
 ### 5. How often do you need to be sending data from the Arduino?
 For the drawing, I send it when the user adjusts the potentiometers.<br />
-For the minion sticker, I add a delay of 700 milliseconds.<br /><br />
+For the minion sticker, I add a delay of 700 milliseconds.<br />
 
 ### 6. Include a copy of the Arduino code, and a copy of your Server and client side code
 - **Arduino Code**: [sensorCode.ino](https://github.com/hathaitornr/etch-a-sketch/blob/master/sensorCode/sensorCode.ino)
