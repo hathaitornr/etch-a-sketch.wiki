@@ -1,4 +1,4 @@
-### Minions Etch-a-Sketch
+### Minions-Etch-a-Sketch
 #### Features
 - Drawing using potentiometers
 - Reseting canvas using button
